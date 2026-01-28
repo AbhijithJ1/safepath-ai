@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+openai
+azure-ai-textanalytics
+python-dotenv
+pydantic

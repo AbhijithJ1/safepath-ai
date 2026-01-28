@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafePath AI - Scam Awareness Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for expressive typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SafePath <span class="ai-badge">AI</span></div>
+            <p class="subtitle">Safer choices for students and early-career professionals.</p>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Imagine Cup MVP • Azure-powered</p>
+                <h1>Paste any message. Get a calm, clear scam risk check.</h1>
+                <p class="hero-copy">We scan for urgency traps, payment requests, and impersonation patterns using Azure AI Language and Azure OpenAI.</p>
+                <div class="hero-meta">
+                    <span>Fast response</span>
+                    <span>Zero signup</span>
+                    <span>Supports students</span>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <p>Built with</p>
+                <strong>FastAPI + Azure AI</strong>
+            </div>
+        </section>
+
+        <div id="statusBar" class="status-bar hidden">Connected to backend</div>
+
+    <script>
+        // Configure backend URL (change if running on different host/port)
+        window.BACKEND_URL = 'http://127.0.0.1:8000';
+    </script>
+
+        <main>
+            <div class="card input-section">
+                <div class="form-group">
+                    <label for="userType">I am a...</label>
+                    <select id="userType">
+                        <option value="Student">Student</option>
+                        <option value="Early-career">Early-career Professional</option>
+                        <option value="Financially vulnerable">Financially Vulnerable Individual</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="scenario">Scenario</label>
+                    <select id="scenario">
+                        <option value="Job">Job Offer</option>
+                        <option value="Internship">Internship Opportunity</option>
+                        <option value="College">College Admission</option>
+                        <option value="Scholarship">Scholarship Offer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageInput">Message to Analyze</label>
+                    <textarea id="messageInput"
+                        placeholder="Paste the email, text message, or job description here..."></textarea>
+                </div>
+
+                <div class="chips" id="sampleChips">
+                    <button class="chip" data-sample="Congratulations! You've been selected for a paid internship, but we need a $50 processing fee to reserve your spot.">Sample: Paid internship fee</button>
+                    <button class="chip" data-sample="URGENT: Your student account will be suspended unless you verify your bank details within 2 hours.">Sample: Urgent bank verification</button>
+                    <button class="chip" data-sample="We are awarding you a $5,000 scholarship; just send your SSN to complete the transfer.">Sample: Scholarship SSN request</button>
+                </div>
+
+                <button id="analyzeBtn">Analyze Risk</button>
+            </div>
+
+            <div id="resultSection" class="hidden">
+                <div class="card result-card">
+                    <div class="risk-header">
+                        <h2>Risk Level</h2>
+                        <!-- Classes: low-risk, medium-risk, high-risk used in JS -->
+                        <span id="riskBadge" class="badge">Analyzing...</span>
+                    </div>
+
+                    <div class="result-details">
+                        <div class="detail-block">
+                            <h3>Why is this suspicious?</h3>
+                            <p id="riskReason">...</p>
+                        </div>
+                        <div class="detail-block advice-block">
+                            <h3>Recommended Action</h3>
+                            <p id="riskAdvice">...</p>
+                        </div>
+                    </div>
+
+                    <button id="resetBtn" class="secondary-btn">Analyze Another</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Microsoft Azure OpenAI & Azure AI Language</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
