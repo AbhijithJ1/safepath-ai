@@ -1,14 +1,80 @@
-<!-- Moved from frontend/index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafepathAI Frontend</title>
+    <title>SafePath AI - Scam Awareness Assistant</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for expressive typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Your content here -->
+    <div class="container">
+        <header>
+            <div class="logo">SafePath <span class="ai-badge">AI</span></div>
+            <p class="subtitle">Safer choices for students and early-career professionals.</p>
+        </header>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Imagine Cup MVP • Azure-powered</p>
+                <h1>Paste any message. Get a calm, clear scam risk check.</h1>
+                <p class="hero-copy">We scan for urgency traps, payment requests, and impersonation patterns using Azure AI Language and Azure OpenAI.</p>
+                <div class="hero-meta">
+                    <span>Fast response</span>
+                    <span>Zero signup</span>
+                    <span>Supports students</span>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <p>Built with</p>
+                <strong>FastAPI + Azure AI</strong>
+            </div>
+        </section>
+        <div id="statusBar" class="status-bar hidden">Connected to backend</div>
+        <script>
+            // Configure backend URL (change if running on different host/port)
+            window.BACKEND_URL = 'http://127.0.0.1:8000';
+        </script>
+        <main>
+            <div class="card input-section">
+                <div class="form-group">
+                    <label for="userType">I am a...</label>
+                    <select id="userType">
+                        <option value="student">Student</option>
+                        <option value="early-career">Early-career professional</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scenario">Scenario</label>
+                    <select id="scenario">
+                        <option value="job-offer">Job Offer</option>
+                        <option value="internship">Internship</option>
+                        <option value="scholarship">Scholarship</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messageInput">Paste message to analyze</label>
+                    <textarea id="messageInput" rows="6" placeholder="Paste suspicious message here..."></textarea>
+                </div>
+                <div id="sampleChips" class="sample-chips">
+                    <span class="chip" data-sample="Congratulations! You've been selected for a paid internship. Please send your bank details to process your stipend.">Sample 1</span>
+                    <span class="chip" data-sample="We urgently need you to pay a processing fee to secure your job offer.">Sample 2</span>
+                </div>
+                <button id="analyzeBtn" class="btn-primary">Analyze</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </div>
+            <section id="resultSection" class="card result-section hidden">
+                <div class="risk-header">
+                    <span id="riskBadge" class="risk-badge">Risk</span>
+                    <span id="riskReason"></span>
+                </div>
+                <div id="riskAdvice" class="risk-advice"></div>
+            </section>
+        </main>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
