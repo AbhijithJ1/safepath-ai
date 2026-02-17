@@ -9,7 +9,13 @@
     <!-- Google Fonts for expressive typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        // Configure backend URL (change if running on different host/port)
+        window.BACKEND_URL = 'http://127.0.0.1:8000';
+    </script>
 </head>
 
 <body>
@@ -23,7 +29,8 @@
             <div>
                 <p class="eyebrow">Imagine Cup MVP • Azure-powered</p>
                 <h1>Paste any message. Get a calm, clear scam risk check.</h1>
-                <p class="hero-copy">We scan for urgency traps, payment requests, and impersonation patterns using Azure AI Language and Azure OpenAI.</p>
+                <p class="hero-copy">We scan for urgency traps, payment requests, and impersonation patterns using Azure
+                    AI Language and Azure OpenAI.</p>
                 <div class="hero-meta">
                     <span>Fast response</span>
                     <span>Zero signup</span>
@@ -37,11 +44,6 @@
         </section>
 
         <div id="statusBar" class="status-bar hidden">Connected to backend</div>
-
-    <script>
-        // Configure backend URL (change if running on different host/port)
-        window.BACKEND_URL = 'http://127.0.0.1:8000';
-    </script>
 
         <main>
             <div class="card input-section">
@@ -61,6 +63,8 @@
                         <option value="Internship">Internship Opportunity</option>
                         <option value="College">College Admission</option>
                         <option value="Scholarship">Scholarship Offer</option>
+                        <option value="Investment/Crypto">Investment/Crypto</option>
+                        <option value="Tech Support">Tech Support</option>
                     </select>
                 </div>
 
@@ -71,9 +75,21 @@
                 </div>
 
                 <div class="chips" id="sampleChips">
-                    <button class="chip" data-sample="Congratulations! You've been selected for a paid internship, but we need a $50 processing fee to reserve your spot.">Sample: Paid internship fee</button>
-                    <button class="chip" data-sample="URGENT: Your student account will be suspended unless you verify your bank details within 2 hours.">Sample: Urgent bank verification</button>
-                    <button class="chip" data-sample="We are awarding you a $5,000 scholarship; just send your SSN to complete the transfer.">Sample: Scholarship SSN request</button>
+                    <button class="chip"
+                        data-sample="Congratulations! You've been selected for a paid internship, but we need a $50 processing fee to reserve your spot.">Sample:
+                        Paid internship fee</button>
+                    <button class="chip"
+                        data-sample="URGENT: Your student account will be suspended unless you verify your bank details within 2 hours.">Sample:
+                        Urgent bank verification</button>
+                    <button class="chip"
+                        data-sample="We are awarding you a $5,000 scholarship; just send your SSN to complete the transfer.">Sample:
+                        Scholarship SSN request</button>
+                    <button class="chip"
+                        data-sample="Guaranteed 200% returns on crypto mining in just 24 hours. Minimum investment $500. Limited spots available!">Sample:
+                        Crypto Scheme</button>
+                    <button class="chip"
+                        data-sample="This is Microsoft Tech Support. Your computer has been infected with a virus. Please call us immediately at 1-800-FAKE-NUM to avoid data loss.">Sample:
+                        Tech Support Scam</button>
                 </div>
 
                 <button id="analyzeBtn">Analyze Risk</button>
@@ -111,4 +127,3 @@
 </body>
 
 </html>
-

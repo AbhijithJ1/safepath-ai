@@ -37,7 +37,7 @@ if not all([ENDPOINT_OPENAI, KEY_OPENAI, DEPLOYMENT_NAME, ENDPOINT_LANGUAGE, KEY
 openai_client = AzureOpenAI(
     azure_endpoint=ENDPOINT_OPENAI,
     api_key=KEY_OPENAI,
-    api_version="2024-02-15-preview" # Use a recent stable or preview version
+    api_version="2024-08-01-preview"  # Updated to latest stable version
 ) if all([ENDPOINT_OPENAI, KEY_OPENAI]) else None
 
 text_analytics_client = TextAnalyticsClient(
@@ -91,8 +91,7 @@ def _call_azure_openai(user_prompt: str) -> AnalysisResponse:
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt}
         ],
-        temperature=0.7,
-        max_tokens=400,
+        max_completion_tokens=400,
         response_format={"type": "json_object"}
     )
 
